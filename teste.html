@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato via WhatsApp</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .form-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h2 { color: #075E54; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; background-color: #25D366; color: white; border: none; padding: 12px; margin-top: 15px; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        button:hover { background-color: #128C7E; }
+        .link-reserva { display: none; margin-top: 20px; text-align: center; background: #e1f5fe; padding: 10px; border-radius: 4px; }
+        .link-reserva a { color: #0288d1; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Faça seu Pedido</h2>
+        <form id="whatsAppForm">
+            <label for="nome">Seu Nome:</label>
+            <input type="text" id="nome" placeholder="Digite seu nome" required>
+
+            <label for="produto">Produto/Serviço desejado:</label>
+            <input type="text" id="produto" placeholder="Ex: Pizza de Calabresa" required>
+
+            <label for="mensagem">Mensagem adicional:</label>
+            <textarea id="mensagem" rows="4" placeholder="Alguma observação?"></textarea>
+
+            <button type="button" onclick="enviarParaWhatsApp()">Enviar Pedido no WhatsApp</button>
+        </form>
+
+        <!-- Link de segurança caso o redirecionamento automático falhe no seu celular -->
+        <div id="blocoLink" class="link-reserva">
+            O navegador bloqueou a abertura automática. <br>
+            <a id="linkDireto" href="#" target="_blank">Clique aqui para abrir o WhatsApp</a>
+        </div>
+    </div>
+
+    <script>
+        function enviarParaWhatsApp() {
+            // Seu número do print já configurado com a API oficial estável
+            var numeroTelefone = "5514997167137"; 
+
+            var nome = document.getElementById('nome').value;
+            var produto = document.getElementById('produto').value;
+            var mensagem = document.getElementById('mensagem').value;
+
+            if (nome === "" || produto === "") {
+                alert("Por favor, preencha o seu nome e o produto desejado!");
+                return;
+            }
+
+            var textoMensagem = "Olá! Meu nome é *" + nome + "*.\n\n" +
+                                "Gostaria de solicitar: *" + produto + "*\n";
+        
+            if (mensagem !== "") {
+                textoMensagem += "Observação: _" + mensagem + "_\n";
+            }
+        
+            textoMensagem += "\n_Enviado através do site da loja._";
+
+            var textoCodificado = encodeURIComponent(textoMensagem);
+
+            // Mudamos para a URL oficial da API do WhatsApp que evita erros de DNS no celular
+            var urlWhatsApp = "https://whatsapp.com" + numeroTelefone + "&text=" + textoCodificado;
+
+            // Mostra o link de segurança na tela por precaução
+            document.getElementById('linkDireto').href = urlWhatsApp;
+            document.getElementById('blocoLink').style.display = "block";
+
+            // Tenta abrir automaticamente
+            window.location.href = urlWhatsApp;
+        }
+    </script>
+</body>
+</html>
